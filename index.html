@@ -285,28 +285,201 @@
       details.faq .a{padding:0 44px 24px 4px;color:var(--muted);font-size:15.5px;line-height:1.6}
       details.faq .a strong{color:var(--ink)}
 
-      /* ---------- Contato ---------- */
-      .contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-      .contato-txt p{color:var(--muted);font-size:17px;line-height:1.65;margin:22px 0 0;max-width:440px}
-      .contato-txt .tel{margin-top:22px;font-size:15px;color:var(--muted)}
-      .contato-txt .tel strong{color:var(--ink)}
-      form.brief{
-        background:linear-gradient(180deg,rgba(217,4,41,.07),transparent 40%),var(--panel);
-        border:1px solid var(--line);border-radius:22px;padding:32px 30px;
+      /* ---------- Marquee ---------- */
+      .marquee{background:linear-gradient(180deg,#e8102e,#c5051f);overflow:hidden;padding:13px 0}
+      .marquee-track{display:flex;width:max-content;animation:mq 34s linear infinite}
+      .marquee-track span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font-size:12.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#fff;white-space:nowrap}
+      .marquee-track i{font-style:normal;opacity:.65;font-size:10px}
+      @keyframes mq{to{transform:translateX(-50%)}}
+
+      /* ---------- Nichos ---------- */
+      .nichos{display:flex;flex-wrap:wrap;gap:10px}
+      .nicho{
+        font-family:var(--font);font-size:15px;font-weight:700;color:var(--ink);
+        background:var(--panel);border:1px solid var(--line);border-radius:999px;
+        padding:13px 20px;min-height:50px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;
+        transition:border-color .15s ease,background .15s ease;
       }
-      form.brief h3{font-size:22px;font-weight:800}
-      form.brief>p{color:var(--muted);font-size:14.5px;margin:8px 0 24px}
-      .field{margin-bottom:18px}
-      .field label{display:block;font-size:13.5px;font-weight:700;margin-bottom:8px}
-      .field input,.field select,.field textarea{
-        width:100%;background:#0a0a0d;border:1px solid var(--line);border-radius:11px;color:var(--ink);
-        font-family:var(--font);font-size:15.5px;padding:13px 14px;min-height:50px;
+      .nicho:hover{border-color:rgba(255,255,255,.32)}
+      .nicho .dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+      .nicho[aria-pressed="true"]{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+      .nicho[aria-pressed="true"] .dot{background:#fff}
+      .niche-cta-row{margin-top:32px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+      .niche-status{color:var(--muted);font-size:14.5px;margin:0;max-width:430px;line-height:1.5}
+      .niche-status strong{color:var(--ink)}
+
+      /* ---------- Quiz ---------- */
+      .quiz{display:grid;gap:18px;max-width:880px}
+      .q-block{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:26px 28px}
+      .q-block h3{font-size:18.5px;font-weight:800;display:flex;gap:12px;align-items:baseline}
+      .q-block h3 .qn{color:var(--red);font-size:12.5px;font-weight:800;letter-spacing:.14em;flex:none}
+      .q-opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+      .q-opt{
+        font-family:var(--font);font-size:14.5px;font-weight:700;color:var(--ink);
+        background:#0a0a0d;border:1px solid var(--line);border-radius:999px;
+        padding:12px 18px;min-height:48px;cursor:pointer;transition:border-color .15s ease,background .15s ease;
       }
-      .field textarea{min-height:104px;resize:vertical}
-      .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(255,59,87,.55);outline-offset:1px;border-color:transparent}
-      .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-      form.brief .btn{width:100%}
-      .form-note{margin-top:16px;font-size:12.5px;color:var(--muted-2);line-height:1.55;text-align:center}
+      .q-opt:hover{border-color:rgba(255,255,255,.32)}
+      .q-opt[aria-pressed="true"]{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+      .quiz-result{
+        border:1px solid rgba(255,59,87,.45);border-radius:var(--radius);padding:30px 28px;
+        background:linear-gradient(180deg,rgba(217,4,41,.12),var(--panel) 62%);
+      }
+      .quiz-result .p-k{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0}
+      .quiz-result h3{font-size:28px;font-weight:900;margin:10px 0 4px}
+      .quiz-result .qr-price{font-size:15.5px;font-weight:700;color:var(--ink);margin:0}
+      .quiz-result .qr-why{color:var(--muted);font-size:15.5px;line-height:1.6;margin:14px 0 24px;max-width:580px}
+
+      /* ---------- Processo: papéis ---------- */
+      .papel{
+        display:inline-flex;margin-top:14px;font-size:11px;font-weight:800;letter-spacing:.16em;
+        text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);
+      }
+      .papel.eu{color:#ffb3c0;border-color:rgba(255,59,87,.4);background:var(--red-soft)}
+
+      /* ---------- Monte a sua página ---------- */
+      .builder-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:26px;align-items:start}
+      .pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .pick{
+        display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+        background:var(--panel);border:1px solid var(--line);border-radius:14px;
+        padding:16px 18px;cursor:pointer;color:var(--ink);font-family:var(--font);
+        transition:border-color .15s ease,background .15s ease;min-height:56px;
+      }
+      .pick:hover{border-color:rgba(255,255,255,.3)}
+      .pick .box{
+        width:22px;height:22px;border-radius:6px;border:1.5px solid var(--muted-2);flex:none;
+        display:grid;place-items:center;color:#fff;margin-top:1px;transition:background .15s ease,border-color .15s ease;
+      }
+      .pick .box svg{opacity:0;transform:scale(.5);transition:opacity .15s ease,transform .15s ease}
+      .pick strong{font-size:15px;display:block;line-height:1.35}
+      .pick small{color:var(--muted);font-size:13px;display:block;margin-top:3px;line-height:1.45}
+      .pick[aria-pressed="true"]{border-color:rgba(255,59,87,.6);background:rgba(255,59,87,.07)}
+      .pick[aria-pressed="true"] .box{background:var(--red-deep);border-color:var(--red-deep)}
+      .pick[aria-pressed="true"] .box svg{opacity:1;transform:scale(1)}
+      .preview{
+        background:linear-gradient(180deg,rgba(217,4,41,.08),transparent 45%),var(--panel);
+        border:1px solid var(--line);border-radius:20px;padding:26px;position:sticky;top:96px;
+      }
+      .preview .p-k{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+      .preview .msg{
+        background:#0a0a0d;border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;
+        font-size:14.5px;line-height:1.65;color:var(--muted-2);white-space:pre-line;min-height:118px;
+      }
+      .preview .msg.has{color:var(--ink)}
+      .preview .count{margin:14px 0 16px;font-size:13.5px;color:var(--muted);font-weight:700}
+      .preview .btn{width:100%}
+      .preview .tel-note{margin:16px 0 0;font-size:13.5px;color:var(--muted-2);line-height:1.55}
+      .preview .tel-note strong{color:var(--ink)}
+      .btn.is-off{opacity:.45;pointer-events:none}
+
+      /* ---------- Calculadora ---------- */
+      .calc-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:stretch}
+      .calc-controls{background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;padding:32px 30px;display:grid;gap:32px;align-content:start}
+      .ctl .ctl-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+      .ctl label{font-size:15.5px;font-weight:700;line-height:1.35}
+      .ctl .ctl-val{font-size:20px;font-weight:900;color:var(--red);white-space:nowrap}
+      .ctl small{display:block;color:var(--muted);font-size:13.5px;margin-top:5px;line-height:1.45}
+      .ctl input[type="range"]{width:100%;margin-top:12px;accent-color:var(--red-deep);height:30px;cursor:pointer;background:transparent}
+      .calc-result{
+        border:1px solid rgba(255,59,87,.45);border-radius:20px;padding:32px 30px;
+        background:linear-gradient(180deg,rgba(217,4,41,.13),var(--panel) 62%);
+        display:flex;flex-direction:column;
+      }
+      .calc-result .p-k{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0}
+      .calc-result .big-loss{font-size:clamp(38px,4.4vw,54px);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:14px 0 0}
+      .calc-result .calc-sub{color:var(--ink);font-size:16px;font-weight:700;margin:12px 0 0;line-height:1.5}
+      .calc-result .calc-note{color:var(--muted);font-size:13.5px;line-height:1.55;margin:14px 0 26px}
+      .calc-result .btn{margin-top:auto;width:100%}
+
+      /* ---------- Conversa simulada ---------- */
+      .sim-grid{display:grid;grid-template-columns:1fr 400px;gap:52px;align-items:start}
+      .sim-side p.lead{color:var(--muted);font-size:16.5px;line-height:1.65;margin:0 0 22px;max-width:520px}
+      .sim-side p.lead strong{color:var(--ink)}
+      .sim-points{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:13px}
+      .sim-points li{display:flex;gap:12px;font-size:15.5px;font-weight:600;line-height:1.45}
+      .sim-points svg{color:var(--red);flex:none;margin-top:2px}
+      .phone{
+        background:#0b141a;border:1px solid var(--line);border-radius:34px;overflow:hidden;width:100%;
+        box-shadow:0 40px 80px -30px rgba(0,0,0,.8);
+      }
+      .phone-head{display:flex;gap:12px;align-items:center;background:#1f2c34;padding:14px 16px}
+      .phone-head .avatar{width:40px;height:40px;border-radius:50%;background:var(--red-deep);display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;flex:none}
+      .phone-head strong{display:block;font-size:15px;line-height:1.25}
+      .phone-head small{display:block;color:#8696a0;font-size:12.5px;margin-top:1px}
+      .chat{padding:16px 14px 20px;display:flex;flex-direction:column;gap:8px;min-height:360px}
+      .sim-label{text-align:center;margin-bottom:6px}
+      .sim-label span{display:inline-block;background:#182229;color:#f0c96c;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:6px 12px;border-radius:8px}
+      .bub{max-width:84%;padding:9px 12px 6px;border-radius:10px;font-size:14px;line-height:1.45;color:#e9edef;overflow-wrap:break-word}
+      .bub.in{align-self:flex-start;background:#1f2c34;border-top-left-radius:2px}
+      .bub.out{align-self:flex-end;background:#005c4b;border-top-right-radius:2px}
+      .bub .sim-link{display:block;margin-top:7px;background:rgba(255,255,255,.09);border-radius:6px;padding:6px 10px;color:#7fe6ab;font-weight:700;font-size:13px}
+      .bub .tm{display:block;text-align:right;font-size:10.5px;color:rgba(255,255,255,.5);margin-top:3px}
+
+      /* ---------- Comparativo ---------- */
+      .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+      .vs-card{border-radius:20px;padding:30px 28px}
+      .vs-bad{background:var(--panel);border:1px solid var(--line-soft)}
+      .vs-good{background:linear-gradient(180deg,rgba(217,4,41,.12),var(--panel) 68%);border:1px solid rgba(255,59,87,.55);box-shadow:0 24px 60px -30px rgba(217,4,41,.45)}
+      .vs-card .vs-k{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0}
+      .vs-good .vs-k{color:var(--red)}
+      .vs-card h3{font-size:21px;font-weight:800;margin:9px 0 0}
+      .vs-list{list-style:none;margin:14px 0 0;padding:0}
+      .vs-list li{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line-soft);font-size:15px;line-height:1.5;color:#e8e5de}
+      .vs-list li:first-child{border-top:none}
+      .vs-list svg{flex:none;margin-top:2px}
+      .vs-bad .vs-list svg{color:var(--muted-2)}
+      .vs-bad .vs-list li{color:var(--muted)}
+      .vs-good .vs-list svg{color:var(--red)}
+
+      /* ---------- Antes / Depois ---------- */
+      .ad{margin-top:26px;background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;padding:30px 28px}
+      .ad-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+      .ad-top h3{font-size:20px;font-weight:800}
+      .ad-top p{color:var(--muted);font-size:14.5px;margin:6px 0 0;line-height:1.5}
+      .ad-switch{display:inline-flex;background:#0a0a0d;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;flex:none}
+      .ad-btn{font-family:var(--font);font-weight:700;font-size:14.5px;padding:10px 20px;min-height:46px;border-radius:999px;border:none;background:transparent;color:var(--muted);cursor:pointer;transition:background .15s ease,color .15s ease}
+      .ad-btn[aria-pressed="true"]{background:var(--red-deep);color:#fff}
+      .ad-panel{margin-top:22px}
+      .ad-mock{border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:#0a0a0d}
+      .ad-mock .ad-q{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin:0 0 14px}
+      .ad-mock ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+      .ad-mock li{display:flex;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)}
+      .ad-mock li svg{flex:none;margin-top:3px;color:var(--muted-2)}
+      .ad-good li{color:#e8e5de}
+      .ad-good li svg{color:var(--red)}
+      .ad-result{margin:18px 0 0;font-size:15.5px;line-height:1.55;padding:14px 18px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line-soft);color:var(--muted)}
+      .ad-result strong{color:var(--ink)}
+      .ad-good-wrap .ad-result{background:rgba(34,192,100,.08);border-color:rgba(34,192,100,.25);color:#cfe9d8}
+      .ad-good-wrap .ad-result strong{color:#7fe6ab}
+
+      @media (max-width:1020px){
+        .calc-grid,.sim-grid,.vs-grid{grid-template-columns:1fr}
+        .sim-grid{gap:40px}
+        .phone{max-width:400px}
+      }
+      @media (max-width:640px){
+        .calc-controls,.calc-result,.ad,.vs-card{padding:24px 20px}
+        .chat{min-height:0}
+      }
+
+      /* ---------- Reveal ---------- */
+      .rv-ready .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+      .rv-ready .rv.in{opacity:1;transform:none}
+
+      @media (prefers-reduced-motion:reduce){
+        .marquee-track{animation:none}
+        .rv-ready .rv{opacity:1;transform:none;transition:none}
+      }
+      @media (max-width:1020px){
+        .builder-grid{grid-template-columns:1fr}
+        .preview{position:static}
+      }
+      @media (max-width:640px){
+        .pick-grid{grid-template-columns:1fr}
+        .q-block{padding:22px 20px}
+        .quiz-result{padding:24px 20px}
+      }
 
       /* ---------- Footer ---------- */
       footer{border-top:1px solid var(--line-soft);padding:38px 0 104px}
@@ -384,13 +557,15 @@
           </span>
         </a>
         <nav class="main" aria-label="Navegação principal">
+          <a href="#negocios">Seu negócio</a>
+          <a href="#calculadora">Calculadora</a>
           <a href="#projetos">Projetos</a>
           <a href="#pacotes">Pacotes</a>
           <a href="#processo">Como funciona</a>
           <a href="#sobre">Sobre o PH</a>
           <a href="#duvidas">Dúvidas</a>
         </nav>
-        <a class="btn btn-ghost btn-sm header-cta" href="https://wa.me/5567920055786?text=Ol%C3%A1%2C%20PH!%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+        <a class="btn btn-ghost btn-sm header-cta" href="#contato" target="_blank" rel="noopener">
           Pedir proposta
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
         </a>
@@ -407,7 +582,7 @@
               <h1>Landing pages que transformam clique em <span class="red">conversa no WhatsApp.</span></h1>
               <p class="sub">Sua empresa não precisa de um site bonito parado. Precisa de uma página que <strong>apresenta sua oferta, passa confiança e coloca o cliente a um toque de chamar você</strong> — com design, texto de venda e a sua marca, no ar em até 3 dias úteis.</p>
               <div class="hero-ctas">
-                <a class="btn btn-red" href="https://wa.me/5567920055786?text=Ol%C3%A1%2C%20PH!%20Quero%20uma%20landing%20page%20pro%20meu%20neg%C3%B3cio.%20Pode%20me%20passar%20a%20proposta%3F" target="_blank" rel="noopener">
+                <a class="btn btn-red" id="heroCta" href="https://wa.me/5567920055786?text=Ol%C3%A1%2C%20PH!%20Quero%20uma%20landing%20page%20pro%20meu%20neg%C3%B3cio.%20Pode%20me%20passar%20a%20proposta%3F" target="_blank" rel="noopener">
                   Quero minha página
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
                 </a>
@@ -469,10 +644,18 @@
         </div>
       </section>
 
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Direto no WhatsApp <i>&#9670;</i> No ar em até 3 dias úteis <i>&#9670;</i> Preço na mesa, sem surpresa <i>&#9670;</i> Você aprova antes de publicar <i>&#9670;</i> Sem mensalidade obrigatória <i>&#9670;</i></span>
+          <span>Direto no WhatsApp <i>&#9670;</i> No ar em até 3 dias úteis <i>&#9670;</i> Preço na mesa, sem surpresa <i>&#9670;</i> Você aprova antes de publicar <i>&#9670;</i> Sem mensalidade obrigatória <i>&#9670;</i></span>
+        </div>
+      </div>
+
       <!-- ================= DORES ================= -->
       <section class="sec" style="padding-top:84px">
         <div class="wrap">
-          <p class="kicker rv">O problema</p>
+          <p class="kicker rv">01 / Você se reconhece</p>
           <div class="sec-head rv">
             <h2>Se você vende pelo Instagram,<br />já passou por isso:</h2>
             <p>Não é falta de cliente. É falta de uma página que receba bem quem já se interessou pelo que você vende.</p>
@@ -501,10 +684,133 @@
         </div>
       </section>
 
-      <!-- ================= PROJETOS ================= -->
-      <section class="sec sec-alt" id="projetos">
+      <!-- ================= CALCULADORA ================= -->
+      <section class="sec sec-alt" id="calculadora" style="padding-top:84px;padding-bottom:84px">
         <div class="wrap">
-          <p class="kicker rv">01 / Portfólio</p>
+          <p class="kicker rv">02 / Faça as contas</p>
+          <div class="sec-head rv">
+            <h2>Quanto a sua empresa perde<br />sem uma página?</h2>
+            <p>Ajuste os controles com os números do seu dia a dia e veja na hora quanto faturamento pode estar esfriando no seu WhatsApp todo mês.</p>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-controls rv">
+              <div class="ctl">
+                <div class="ctl-top">
+                  <label for="cDias">Contatos que chegam por dia</label>
+                  <span class="ctl-val" id="vDias">10 por dia</span>
+                </div>
+                <small>Mensagens novas no WhatsApp e no direct do Instagram, somando os dois.</small>
+                <input type="range" id="cDias" min="1" max="60" step="1" value="10" />
+              </div>
+              <div class="ctl">
+                <div class="ctl-top">
+                  <label for="cTicket">Valor médio de uma venda</label>
+                  <span class="ctl-val" id="vTicket">R$ 250</span>
+                </div>
+                <small>Quanto entra, em média, cada vez que um contato vira cliente.</small>
+                <input type="range" id="cTicket" min="30" max="2000" step="10" value="250" />
+              </div>
+              <div class="ctl">
+                <div class="ctl-top">
+                  <label for="cPct">% que desiste sem entender a oferta</label>
+                  <span class="ctl-val" id="vPct">30%</span>
+                </div>
+                <small>Quem visita o perfil, não encontra preço, serviços nem próximo passo — e some sem chamar.</small>
+                <input type="range" id="cPct" min="5" max="80" step="5" value="30" />
+              </div>
+            </div>
+            <div class="calc-result rv">
+              <p class="p-k">Escapa por mês, na sua conta</p>
+              <p class="big-loss" id="calcLoss">R$ 22.500</p>
+              <p class="calc-sub" id="calcSub">≈ 90 vendas que escapam todo mês · R$ 270.000 em um ano</p>
+              <p class="calc-note"><strong>Estimativa ilustrativa</strong>, calculada só com os números que você ajustou aqui — não é promessa de resultado. Serve pra enxergar o tamanho do vazamento: é esse dinheiro que uma página focada em conversão trabalha pra recuperar.</p>
+              <a class="btn btn-wa" id="calcCta" href="https://wa.me/5567920055786" target="_blank" rel="noopener">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.58 1.74-1.1.27-.52.27-.97.19-1.06-.09-.09-.23-.14-.48-.27z"/></svg>
+                Quero parar de perder venda
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= NICHOS ================= -->
+      <section class="sec" id="negocios" style="padding-top:84px;padding-bottom:84px">
+        <div class="wrap">
+          <p class="kicker rv">03 / Qual é o seu negócio?</p>
+          <div class="sec-head rv">
+            <h2>Feita pro seu tipo<br />de negócio.</h2>
+            <p>Toque no seu nicho e o botão já monta a mensagem pro meu WhatsApp citando ele. A conversa começa do ponto certo, sem você digitar nada.</p>
+          </div>
+          <div class="nichos rv" role="group" aria-label="Escolha o seu nicho">
+              <button type="button" class="nicho" data-nicho="Clínica de estética" data-frase="tenho uma clínica de estética" aria-pressed="false"><span class="dot"></span>Clínica de estética</button>
+              <button type="button" class="nicho" data-nicho="Barbearia" data-frase="tenho uma barbearia" aria-pressed="false"><span class="dot"></span>Barbearia</button>
+              <button type="button" class="nicho" data-nicho="Odontologia" data-frase="tenho uma clínica odontológica" aria-pressed="false"><span class="dot"></span>Odontologia</button>
+              <button type="button" class="nicho" data-nicho="Fisio &amp; Pilates" data-frase="tenho um estúdio de fisio e pilates" aria-pressed="false"><span class="dot"></span>Fisio &amp; Pilates</button>
+              <button type="button" class="nicho" data-nicho="Pet shop" data-frase="tenho um pet shop" aria-pressed="false"><span class="dot"></span>Pet shop</button>
+              <button type="button" class="nicho" data-nicho="Salão de beleza" data-frase="tenho um salão de beleza" aria-pressed="false"><span class="dot"></span>Salão de beleza</button>
+              <button type="button" class="nicho" data-nicho="Academia" data-frase="tenho uma academia" aria-pressed="false"><span class="dot"></span>Academia</button>
+              <button type="button" class="nicho" data-nicho="Imobiliária" data-frase="tenho uma imobiliária" aria-pressed="false"><span class="dot"></span>Imobiliária</button>
+              <button type="button" class="nicho" data-nicho="Outro negócio local" data-frase="tenho um negócio local" aria-pressed="false"><span class="dot"></span>Outro negócio local</button>
+          </div>
+          <div class="niche-cta-row rv">
+            <a class="btn btn-red" id="nicheCta" href="https://wa.me/5567920055786?text=Ol%C3%A1%2C%20PH!%20Quero%20uma%20landing%20page%20pro%20meu%20neg%C3%B3cio.%20Pode%20me%20passar%20a%20proposta%3F" target="_blank" rel="noopener">
+              Pedir proposta pro meu negócio
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <p class="niche-status" id="nicheStatus">Nenhum nicho escolhido ainda — o botão já funciona, mas <strong>com o nicho a conversa começa mais rápido</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CONVERSA SIMULADA ================= -->
+      <section class="sec sec-alt" id="simulacao" style="padding-top:84px;padding-bottom:84px">
+        <div class="wrap">
+          <p class="kicker rv">04 / Veja acontecendo</p>
+          <div class="sec-head rv">
+            <h2>A página trabalhando<br />dentro da conversa.</h2>
+            <p>Escolha o seu ramo e veja uma conversa simulada: o cliente pergunta, a página responde por você — e a conversa termina em agendamento, não em “vou pensar”.</p>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-side rv">
+              <p class="lead">Sem página, essa conversa costuma ser longa: preço por áudio, foto por foto, dúvida por dúvida — <strong>e morre no meio do caminho</strong>. Com a página, você manda um link e ela faz a explicação inteira.</p>
+              <div class="nichos" role="group" aria-label="Escolha o ramo da conversa simulada">
+                <button type="button" class="nicho" data-nicho="Clínica de estética" data-frase="tenho uma clínica de estética" aria-pressed="false"><span class="dot"></span>Clínica de estética</button>
+                <button type="button" class="nicho" data-nicho="Barbearia" data-frase="tenho uma barbearia" aria-pressed="false"><span class="dot"></span>Barbearia</button>
+                <button type="button" class="nicho" data-nicho="Odontologia" data-frase="tenho uma clínica odontológica" aria-pressed="false"><span class="dot"></span>Odontologia</button>
+                <button type="button" class="nicho" data-nicho="Fisio &amp; Pilates" data-frase="tenho um estúdio de fisio e pilates" aria-pressed="false"><span class="dot"></span>Fisio &amp; Pilates</button>
+                <button type="button" class="nicho" data-nicho="Pet shop" data-frase="tenho um pet shop" aria-pressed="false"><span class="dot"></span>Pet shop</button>
+                <button type="button" class="nicho" data-nicho="Salão de beleza" data-frase="tenho um salão de beleza" aria-pressed="false"><span class="dot"></span>Salão de beleza</button>
+                <button type="button" class="nicho" data-nicho="Academia" data-frase="tenho uma academia" aria-pressed="false"><span class="dot"></span>Academia</button>
+                <button type="button" class="nicho" data-nicho="Imobiliária" data-frase="tenho uma imobiliária" aria-pressed="false"><span class="dot"></span>Imobiliária</button>
+                <button type="button" class="nicho" data-nicho="Outro negócio local" data-frase="tenho um negócio local" aria-pressed="false"><span class="dot"></span>Outro negócio local</button>
+              </div>
+              <ul class="sim-points">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>A página responde preço, serviços e dúvidas antes de você pegar o celular</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Quem chega no seu WhatsApp já sabe o que quer — a conversa começa no agendamento</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Funciona igual de madrugada, no fim de semana e no meio do seu atendimento</li>
+              </ul>
+            </div>
+            <div class="phone rv" role="img" aria-label="Mockup de celular com uma conversa simulada de WhatsApp">
+              <div class="phone-head">
+                <span class="avatar" id="simAvatar">E</span>
+                <span>
+                  <strong id="simBiz">Clínica Essenza · Estética</strong>
+                  <small>online agora</small>
+                </span>
+              </div>
+              <div class="chat">
+                <div class="sim-label"><span>Conversa simulada</span></div>
+                <div id="simMsgs" style="display:flex;flex-direction:column;gap:8px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROJETOS ================= -->
+      <section class="sec" id="projetos">
+        <div class="wrap">
+          <p class="kicker rv">05 / Portfólio</p>
           <div class="sec-head rv">
             <h2>Projetos reais,<br />no ar. <span class="red">Pode clicar.</span></h2>
             <p>Nada de maquete escondida: cada projeto abaixo está publicado e abre no seu navegador. Veja o nível de entrega antes de conversar comigo.</p>
@@ -666,10 +972,125 @@
         </div>
       </section>
 
+      <!-- ================= COMPARATIVO ================= -->
+      <section class="sec" id="comparativo" style="border-top:1px solid var(--line-soft)">
+        <div class="wrap">
+          <p class="kicker rv">06 / Com ou sem página</p>
+          <div class="sec-head rv">
+            <h2>Só Instagram <span class="red">×</span><br />Instagram + sua página.</h2>
+            <p>O Instagram continua sendo sua vitrine. A diferença é o que acontece depois que alguém se interessa: distração e conversa longa, ou caminho curto até o seu WhatsApp.</p>
+          </div>
+          <div class="vs-grid">
+            <div class="vs-card vs-bad rv">
+              <p class="vs-k">Do jeito de hoje</p>
+              <h3>Só Instagram</h3>
+              <ul class="vs-list">
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>Você responde as mesmas perguntas o dia todo: preço, horário, endereço, “como funciona?”</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>Preço vai por áudio e print solto — cada conversa, uma explicação diferente</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>Quem visita seu perfil de madrugada não acha nada claro — e não volta</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>O anúncio gera clique pro perfil, cheio de distração — e o clique pago se perde</li>
+              </ul>
+            </div>
+            <div class="vs-card vs-good rv">
+              <p class="vs-k">Com a página no ar</p>
+              <h3>Instagram + sua página PH</h3>
+              <ul class="vs-list">
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>A página responde por você: serviços, valores e dúvidas frequentes antes da conversa começar</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Um link só, sempre igual: você manda a página e a explicação inteira vai junto</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>A página recebe a visita a qualquer hora — o cliente se informa e chama no seu WhatsApp</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>O clique do anúncio cai numa página focada numa oferta só, com o botão do WhatsApp na frente</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ad rv">
+            <div class="ad-top">
+              <div>
+                <h3>Na prática: o que a cliente vê</h3>
+                <p>Exemplo com uma clínica de estética. Alterne e compare o caminho das duas.</p>
+              </div>
+              <div class="ad-switch" role="group" aria-label="Alternar entre sem página e com página">
+                <button type="button" class="ad-btn" data-mode="sem" aria-pressed="true">Sem página</button>
+                <button type="button" class="ad-btn" data-mode="com" aria-pressed="false">Com página</button>
+              </div>
+            </div>
+            <div class="ad-panel" id="adSem">
+              <div class="ad-mock">
+                <p class="ad-q">A cliente pesquisa: “clínica de estética perto de mim”</p>
+                <ul>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>Cai no perfil do Instagram: posts de épocas diferentes misturados, sem valores e sem botão de agendar.</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>Pra saber o preço, precisa mandar direct — e esperar você responder no meio do seu atendimento.</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>Enquanto espera, ela continua pesquisando — e acha quem respondeu primeiro.</li>
+                </ul>
+              </div>
+              <p class="ad-result"><strong>Resultado comum:</strong> a conversa nem começa. Não por falta de interesse — por falta de um caminho claro.</p>
+            </div>
+            <div class="ad-panel ad-good-wrap" id="adCom" hidden>
+              <div class="ad-mock ad-good">
+                <p class="ad-q">A cliente pesquisa: “clínica de estética perto de mim”</p>
+                <ul>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Cai na sua página: tratamentos, valores, avaliações de clientes e botão de agendar — tudo numa tela só.</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Ela toca no botão e cai direto no seu WhatsApp, já sabendo o que quer e quanto custa.</li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Você recebe a conversa no ponto do agendamento — sem repetir a explicação do zero.</li>
+                </ul>
+              </div>
+              <p class="ad-result"><strong>Resultado:</strong> a página fez a parte chata. Você entra só pra fechar.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section class="sec sec-alt" id="quiz">
+        <div class="wrap">
+          <p class="kicker rv">07 / Descubra seu pacote</p>
+          <div class="sec-head rv">
+            <h2>Sua empresa está pronta pra vender pelo WhatsApp?</h2>
+            <p>Três perguntas rápidas, tocando nas opções. No fim, a página indica o pacote que combina com o seu momento — e o botão já leva a resposta pro meu WhatsApp.</p>
+          </div>
+          <div class="quiz rv">
+            <div class="q-block" data-q="insta">
+              <h3><span class="qn">P1</span> Você tem Instagram ativo do negócio?</h3>
+              <div class="q-opts">
+                <button type="button" class="q-opt" data-v="1" data-label="tenho Instagram ativo e posto com frequência" aria-pressed="false">Sim, posto com frequência</button>
+                <button type="button" class="q-opt" data-v="0" data-label="tenho Instagram, mas está parado" aria-pressed="false">Tenho, mas está parado</button>
+                <button type="button" class="q-opt" data-v="0" data-label="ainda não tenho Instagram do negócio" aria-pressed="false">Ainda não tenho</button>
+              </div>
+            </div>
+            <div class="q-block" data-q="anuncio">
+              <h3><span class="qn">P2</span> Você já anuncia ou pretende anunciar?</h3>
+              <div class="q-opts">
+                <button type="button" class="q-opt" data-v="2" data-label="já anuncio" aria-pressed="false">Já anuncio</button>
+                <button type="button" class="q-opt" data-v="2" data-label="quero começar a anunciar" aria-pressed="false">Quero começar</button>
+                <button type="button" class="q-opt" data-v="0" data-label="ainda não anuncio" aria-pressed="false">Por enquanto, não</button>
+              </div>
+            </div>
+            <div class="q-block" data-q="site">
+              <h3><span class="qn">P3</span> Você já tem site ou página hoje?</h3>
+              <div class="q-opts">
+                <button type="button" class="q-opt" data-v="0" data-label="não tenho página nenhuma" aria-pressed="false">Não tenho nada</button>
+                <button type="button" class="q-opt" data-v="1" data-label="só tenho o link na bio / perfil" aria-pressed="false">Só o link na bio</button>
+                <button type="button" class="q-opt" data-v="2" data-label="tenho um site antigo" aria-pressed="false">Tenho um site antigo</button>
+              </div>
+            </div>
+            <div class="quiz-result" id="quizResult" hidden>
+              <p class="p-k">Seu pacote indicado</p>
+              <h3 id="qrName">LP Profissional</h3>
+              <p class="qr-price" id="qrPrice"></p>
+              <p class="qr-why" id="qrWhy"></p>
+              <a class="btn btn-wa" id="qrCta" href="https://wa.me/5567920055786" target="_blank" rel="noopener">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.58 1.74-1.1.27-.52.27-.97.19-1.06-.09-.09-.23-.14-.48-.27z"/></svg>
+                Pedir a proposta desse pacote
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ================= PACOTES ================= -->
       <section class="sec" id="pacotes">
         <div class="wrap">
-          <p class="kicker rv">02 / Pacotes</p>
+          <p class="kicker rv">08 / Pacotes</p>
           <div class="sec-head rv">
             <h2>Escolha o tamanho<br />do seu próximo passo.</h2>
             <p>Três formatos fechados, com preço na mesa: sem escopo aberto e sem orçamento que muda no meio do caminho. Você sabe quanto paga antes de começar — nunca depois.</p>
@@ -755,7 +1176,7 @@
       <!-- ================= PROCESSO ================= -->
       <section class="sec sec-alt" id="processo">
         <div class="wrap">
-          <p class="kicker rv">03 / Como funciona</p>
+          <p class="kicker rv">09 / Como funciona</p>
           <div class="sec-head rv">
             <h2>Do primeiro “oi”<br />à página no ar.</h2>
             <p>Processo curto, com tudo combinado por escrito. Você sabe exatamente onde o seu projeto está — sem precisar ficar cobrando.</p>
@@ -763,21 +1184,25 @@
           <div class="steps rv">
             <div class="step">
               <p class="num">01 <span class="tempo">15 min</span></p>
+              <span class="papel">Você faz</span>
               <h3>Conversa rápida</h3>
               <p>Você me conta o que vende, pra quem e onde quer chegar. Se uma página não for o que você precisa agora, eu te falo — sem empurrar pacote.</p>
             </div>
             <div class="step">
               <p class="num">02 <span class="tempo">mesmo dia</span></p>
+              <span class="papel">Juntos</span>
               <h3>Proposta fechada</h3>
               <p>Escopo, prazo e valor por escrito antes de começar. Você aprova, paga a entrada e sua vaga entra na agenda.</p>
             </div>
             <div class="step">
               <p class="num">03 <span class="tempo">com prévia</span></p>
+              <span class="papel eu">Eu faço</span>
               <h3>Criação e revisão</h3>
               <p>Você recebe a prévia, pede os ajustes do seu pacote e aprova cada etapa. Nada é publicado sem o seu OK.</p>
             </div>
             <div class="step">
               <p class="num">04 <span class="tempo">no ar</span></p>
+              <span class="papel">Juntos</span>
               <h3>Entrega e orientação</h3>
               <p>Página publicada, link pronto pra bio e pros anúncios, acessos documentados. E eu te mostro como acompanhar as conversas que chegarem.</p>
             </div>
@@ -795,8 +1220,9 @@
               <small>Da primeira ideia à entrega</small>
             </div>
             <div class="sobre-txt rv">
-              <p class="kicker">04 / Quem vai construir com você</p>
+              <p class="kicker">10 / Quem vai construir com você</p>
               <h2 style="margin-bottom:26px">Prazer, Pedro Henrique.<br />Pode chamar de PH.</h2>
+              <p>Eu sou o Pedro Henrique — e falo a sua língua: a de quem vende todo dia pelo WhatsApp e não tem tempo a perder com página bonita que não traz conversa. <strong>Nada de agência, nada de robô:</strong> quem responde, cria e entrega o seu projeto sou eu.</p>
               <p>Eu uno três coisas que normalmente você contrataria separadas: <strong>design, texto de venda e direção comercial</strong>. É por isso que minhas páginas não são só bonitas — elas são construídas pra transformar visita em conversa.</p>
               <p>Além de landing pages para clientes, eu construo e opero sistemas reais todos os dias — como a <strong>NexoPH</strong>, que você viu no portfólio. Quem faz, usa. E quem usa, entende o que funciona.</p>
               <p>Você fala <strong>direto comigo</strong> do briefing à entrega. Sem agência no meio, sem atendente repassando recado.</p>
@@ -815,8 +1241,8 @@
         <div class="wrap">
           <div class="faq-grid">
             <div class="rv">
-              <p class="kicker">05 / Antes de decidir</p>
-              <h2>Respostas diretas,<br />sem letra miúda.</h2>
+              <p class="kicker">11 / Dúvidas frequentes</p>
+              <h2>Perguntas diretas,<br />respostas diretas.</h2>
               <p style="color:var(--muted);font-size:16.5px;line-height:1.6;margin:22px 0 0;max-width:380px">Não achou a sua dúvida aqui? Me chama no WhatsApp que eu respondo pessoalmente — sem robô e sem script de vendas.</p>
               <a class="btn btn-ghost" style="margin-top:26px" href="https://wa.me/5567920055786?text=Ol%C3%A1%2C%20PH!%20Tenho%20uma%20d%C3%BAvida%20sobre%20as%20landing%20pages." target="_blank" rel="noopener">Tirar minha dúvida</a>
             </div>
@@ -850,62 +1276,55 @@
         </div>
       </section>
 
-      <!-- ================= CONTATO ================= -->
+      <!-- ================= MONTE A SUA PÁGINA ================= -->
       <section class="sec" id="contato">
         <div class="wrap">
-          <div class="contato-grid">
-            <div class="contato-txt rv">
-              <p class="kicker">Vamos dar forma à sua ideia</p>
-              <h2>Me conta o que você quer colocar no mundo.</h2>
-              <p>Preencha ao lado em menos de um minuto: o resumo já chega organizado no meu WhatsApp e a nossa conversa começa do ponto certo — sem “me explica tudo de novo”.</p>
-              <p>Prefere ir direto?</p>
-              <a class="btn btn-wa" href="https://wa.me/5567920055786?text=Ol%C3%A1%2C%20PH!%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" style="margin-top:6px">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.58 1.74-1.1.27-.52.27-.97.19-1.06-.09-.09-.23-.14-.48-.27z"/></svg>
-                Conversar direto no WhatsApp
-              </a>
-              <p class="tel">WhatsApp comercial · <strong>(67) 92005-5786</strong><br />Resposta pessoal, no mesmo dia útil.</p>
-            </div>
-
-            <form class="brief rv" id="briefForm" novalidate>
-              <h3>Seu projeto, em poucas palavras.</h3>
-              <p>Um ponto de partida pra uma conversa mais objetiva.</p>
-              <div class="field">
-                <label for="f-nome">Como posso chamar você?</label>
-                <input id="f-nome" name="nome" type="text" placeholder="Seu primeiro nome" autocomplete="name" />
-              </div>
-              <div class="field-row">
-                <div class="field">
-                  <label for="f-tipo">O que você precisa?</label>
-                  <select id="f-tipo" name="tipo">
-                    <option>Landing page — Essencial</option>
-                    <option selected>Landing page — Profissional</option>
-                    <option>Site completo</option>
-                    <option>Apresentação comercial</option>
-                    <option>Textos de venda</option>
-                    <option>Ainda não sei — quero orientação</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="f-prazo">Tem algum prazo em mente?</label>
-                  <select id="f-prazo" name="prazo">
-                    <option>A combinar</option>
-                    <option>É urgente</option>
-                    <option>Esta semana</option>
-                    <option>Este mês</option>
-                    <option>Sem pressa</option>
-                  </select>
-                </div>
-              </div>
-              <div class="field">
-                <label for="f-negocio">Qual é o seu negócio e o que quer criar?</label>
-                <textarea id="f-negocio" name="negocio" placeholder="Ex.: tenho uma barbearia e quero uma página pra receber clientes dos anúncios…"></textarea>
-              </div>
-              <button class="btn btn-red" type="submit">
-                Levar meu projeto ao WhatsApp
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+          <p class="kicker rv">12 / Monte a sua página</p>
+          <div class="sec-head rv">
+            <h2>Monte a sua página.<br /><span class="red">Marque e mande pronto.</span></h2>
+            <p>Toque em tudo que você quer na sua página. A mensagem se monta ao lado — é só enviar no WhatsApp, sem digitar nada.</p>
+          </div>
+          <div class="builder-grid">
+            <div class="pick-grid rv" role="group" aria-label="Itens que você quer na sua página">
+              <button type="button" class="pick" data-item="Botão de WhatsApp direto" aria-pressed="false">
+                <span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <span><strong>Botão de WhatsApp direto</strong><small>O cliente chama você em um toque, de qualquer parte da página.</small></span>
               </button>
-              <p class="form-note">Ao clicar, o WhatsApp abre com o resumo já preenchido — a mensagem só é enviada quando você confirmar no aplicativo. Este formulário não salva nenhuma resposta.</p>
-            </form>
+              <button type="button" class="pick" data-item="Agendamento online" aria-pressed="false">
+                <span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <span><strong>Agendamento online</strong><small>Horário vago vira horário marcado, sem troca de mensagens.</small></span>
+              </button>
+              <button type="button" class="pick" data-item="Cardápio / catálogo de serviços" aria-pressed="false">
+                <span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <span><strong>Cardápio / catálogo de serviços</strong><small>Serviços e preços apresentados, sem mandar foto por foto no chat.</small></span>
+              </button>
+              <button type="button" class="pick" data-item="Avaliações de clientes" aria-pressed="false">
+                <span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <span><strong>Avaliações de clientes</strong><small>Quem já comprou de você, vendendo por você.</small></span>
+              </button>
+              <button type="button" class="pick" data-item="Mapa e endereço" aria-pressed="false">
+                <span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <span><strong>Mapa e endereço</strong><small>Botão de rota pro cliente chegar sem se perder.</small></span>
+              </button>
+              <button type="button" class="pick" data-item="Galeria de fotos" aria-pressed="false">
+                <span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <span><strong>Galeria de fotos</strong><small>Seu trabalho e seu espaço mostrados do jeito certo.</small></span>
+              </button>
+              <button type="button" class="pick" data-item="Link de pagamento" aria-pressed="false">
+                <span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <span><strong>Link de pagamento</strong><small>Pix ou cartão a um toque de distância.</small></span>
+              </button>
+            </div>
+            <aside class="preview rv" aria-label="Prévia da sua mensagem">
+              <p class="p-k">Sua mensagem pronta</p>
+              <div class="msg" id="msgPreview">Marque pelo menos um item ao lado e a mensagem aparece aqui, pronta pra enviar.</div>
+              <p class="count" id="pickCount">Nenhum item marcado ainda</p>
+              <a class="btn btn-wa is-off" id="sendBuild" href="https://wa.me/5567920055786" target="_blank" rel="noopener">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.58 1.74-1.1.27-.52.27-.97.19-1.06-.09-.09-.23-.14-.48-.27z"/></svg>
+                Enviar pronto no WhatsApp
+              </a>
+              <p class="tel-note">Prefere só conversar, sem montar nada? WhatsApp comercial <strong>(67) 92005-5786</strong> — resposta pessoal, no mesmo dia útil.</p>
+            </aside>
           </div>
         </div>
       </section>
@@ -931,21 +1350,291 @@
     </a>
 
     <script>
-      // Formulário -> monta a mensagem e abre no WhatsApp (não salva nada)
-      document.getElementById('briefForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var nome = document.getElementById('f-nome').value.trim();
-        var tipo = document.getElementById('f-tipo').value;
-        var prazo = document.getElementById('f-prazo').value;
-        var negocio = document.getElementById('f-negocio').value.trim();
-        var linhas = ['Olá, PH! Vim pelo seu site e quero conversar sobre um projeto.'];
-        if (nome) linhas.push('Meu nome: ' + nome);
-        linhas.push('O que eu preciso: ' + tipo);
-        linhas.push('Prazo em mente: ' + prazo);
-        if (negocio) linhas.push('Meu negócio / ideia: ' + negocio);
-        var url = 'https://wa.me/5567920055786?text=' + encodeURIComponent(linhas.join('\n'));
-        window.open(url, '_blank', 'noopener');
+      var WA = 'https://wa.me/5567920055786?text=';
+
+      // ---------- Seletor de nicho + conversa simulada ----------
+      var nicheName = null, nicheFrase = null;
+      var nicheCta = document.getElementById('nicheCta');
+      var nicheStatus = document.getElementById('nicheStatus');
+      var heroCta = document.getElementById('heroCta');
+      var nicheDefaultHref = nicheCta.getAttribute('href');
+      var heroDefaultHref = heroCta.getAttribute('href');
+      var nicheDefaultStatus = nicheStatus.innerHTML;
+
+      var CONVS = {
+        'Clínica de estética': { biz: 'Clínica Essenza · Estética', msgs: [
+          { f: 'in', t: 'Oi! Quanto custa a limpeza de pele?', h: '09:12' },
+          { f: 'out', t: 'Oi! Te passo nossa página: lá tem todos os tratamentos, os valores e o botão de agendar.', link: true, h: '09:13' },
+          { f: 'in', t: 'Vi aqui! Tá R$ 149, né? Tem horário sábado de manhã?', h: '09:15' },
+          { f: 'out', t: 'Isso mesmo! Na página é só tocar em Agendar que já cai aqui no WhatsApp com o horário escolhido.', h: '09:15' },
+          { f: 'in', t: 'Pronto, agendei pra sábado às 9h. Obrigada!', h: '09:16' }
+        ] },
+        'Barbearia': { biz: 'Barbearia do Rafa', msgs: [
+          { f: 'in', t: 'Fala! Quanto tá o corte + barba?', h: '14:02' },
+          { f: 'out', t: 'Fala! Tá tudo na nossa página: serviços, valores e o botão de agendar.', link: true, h: '14:03' },
+          { f: 'in', t: 'Vi lá, R$ 70 o combo. Tem vaga hoje às 18h?', h: '14:05' },
+          { f: 'out', t: 'Tem! Toca em Agendar na página que a sua vaga já fica reservada aqui.', h: '14:05' },
+          { f: 'in', t: 'Fechado, agendei. Até às 18h!', h: '14:06' }
+        ] },
+        'Odontologia': { biz: 'OdontoVida · Clínica', msgs: [
+          { f: 'in', t: 'Boa tarde! Vocês fazem clareamento? Quanto custa?', h: '13:20' },
+          { f: 'out', t: 'Boa tarde! Fazemos sim. Na nossa página tem os tratamentos, os valores e as avaliações dos pacientes.', link: true, h: '13:21' },
+          { f: 'in', t: 'Vi aqui e as avaliações são ótimas. Consigo uma avaliação essa semana?', h: '13:24' },
+          { f: 'out', t: 'Consegue! Toca em Agendar na página e escolhe o melhor dia pra você.', h: '13:24' },
+          { f: 'in', t: 'Agendei pra quinta. Obrigada!', h: '13:25' }
+        ] },
+        'Fisio & Pilates': { biz: 'Estúdio Movimento', msgs: [
+          { f: 'in', t: 'Oi! Vocês têm pilates pra quem tem dor nas costas?', h: '08:41' },
+          { f: 'out', t: 'Oi! Temos sim. Na nossa página eu explico como funciona, mostro os planos e tem o botão de agendar uma aula experimental.', link: true, h: '08:42' },
+          { f: 'in', t: 'Vi os planos lá. A aula experimental é gratuita?', h: '08:45' },
+          { f: 'out', t: 'É sim! Toca em Agendar na página que a gente marca a sua.', h: '08:45' },
+          { f: 'in', t: 'Marquei pra segunda às 7h. Até lá!', h: '08:46' }
+        ] },
+        'Pet shop': { biz: 'Pet Shop Bicho Solto', msgs: [
+          { f: 'in', t: 'Oi! Quanto custa banho pra um cachorro de porte médio?', h: '10:07' },
+          { f: 'out', t: 'Oi! Na nossa página tem a tabela de banho e tosa por porte, e o botão de agendar.', link: true, h: '10:08' },
+          { f: 'in', t: 'Vi aqui, R$ 60 pro porte dele. Vocês buscam em casa?', h: '10:10' },
+          { f: 'out', t: 'Buscamos! Na página tem a área que a gente atende — é só agendar por lá.', h: '10:11' },
+          { f: 'in', t: 'Agendei pra amanhã de manhã. Valeu!', h: '10:12' }
+        ] },
+        'Salão de beleza': { biz: 'Salão Bella', msgs: [
+          { f: 'in', t: 'Oi! Quanto custa escova + hidratação?', h: '11:32' },
+          { f: 'out', t: 'Oi! Te mando nossa página: serviços, valores e o botão de agendar, tudo num lugar só.', link: true, h: '11:33' },
+          { f: 'in', t: 'Vi lá! Tem horário sexta à tarde?', h: '11:35' },
+          { f: 'out', t: 'Tem sim! Toca em Agendar na página que eu já reservo pra você.', h: '11:35' },
+          { f: 'in', t: 'Agendei, sexta às 15h. Obrigada!', h: '11:36' }
+        ] },
+        'Academia': { biz: 'Academia Forja', msgs: [
+          { f: 'in', t: 'Fala! Quanto é a mensalidade?', h: '19:04' },
+          { f: 'out', t: 'Fala! Na nossa página tem os planos, o que cada um inclui e o botão pra agendar uma aula grátis.', link: true, h: '19:05' },
+          { f: 'in', t: 'Vi os planos. O anual sai bem mais em conta, né?', h: '19:08' },
+          { f: 'out', t: 'Sai! E agendando a aula grátis pela página, você conhece a academia sem compromisso.', h: '19:08' },
+          { f: 'in', t: 'Agendei a aula pra amanhã. Valeu!', h: '19:09' }
+        ] },
+        'Imobiliária': { biz: 'Imobiliária Horizonte', msgs: [
+          { f: 'in', t: 'Oi! Vi um apê de 2 quartos no anúncio de vocês. Ainda tá disponível?', h: '15:47' },
+          { f: 'out', t: 'Oi! Na nossa página estão os imóveis disponíveis, com fotos, valores e o botão de agendar visita.', link: true, h: '15:48' },
+          { f: 'in', t: 'Vi o apê lá, gostei das fotos. Consigo visitar sábado?', h: '15:52' },
+          { f: 'out', t: 'Consegue! Toca em Agendar visita na página que eu confirmo com você por aqui.', h: '15:52' },
+          { f: 'in', t: 'Agendei pra sábado às 10h. Obrigado!', h: '15:53' }
+        ] },
+        'Outro negócio local': { biz: 'Sua Empresa', msgs: [
+          { f: 'in', t: 'Oi! Vocês fazem orçamento? Quanto custa, mais ou menos?', h: '09:58' },
+          { f: 'out', t: 'Oi! Na nossa página eu explico os serviços, mostro trabalhos feitos e tem o botão de pedir orçamento.', link: true, h: '09:59' },
+          { f: 'in', t: 'Vi a página, bem completa. Já entendi como funciona!', h: '10:03' },
+          { f: 'out', t: 'Que bom! Qualquer dúvida é só chamar por aqui.', h: '10:03' },
+          { f: 'in', t: 'Vou pedir o orçamento pela página agora mesmo.', h: '10:04' }
+        ] }
+      };
+      var simBiz = document.getElementById('simBiz');
+      var simAvatar = document.getElementById('simAvatar');
+      var simMsgs = document.getElementById('simMsgs');
+      function renderSim() {
+        var c = CONVS[nicheName || 'Clínica de estética'];
+        if (!c || !simMsgs) return;
+        simBiz.textContent = c.biz;
+        simAvatar.textContent = c.biz.charAt(0);
+        simMsgs.innerHTML = '';
+        for (var s = 0; s < c.msgs.length; s++) {
+          var m = c.msgs[s];
+          var b = document.createElement('div');
+          b.className = 'bub ' + m.f;
+          b.appendChild(document.createTextNode(m.t));
+          if (m.link) {
+            var l = document.createElement('span');
+            l.className = 'sim-link';
+            l.textContent = 'sua-pagina.com.br';
+            b.appendChild(l);
+          }
+          var tm = document.createElement('span');
+          tm.className = 'tm';
+          tm.textContent = m.h;
+          b.appendChild(tm);
+          simMsgs.appendChild(b);
+        }
+      }
+      function syncNicheButtons() {
+        var all = document.querySelectorAll('.nicho');
+        for (var q = 0; q < all.length; q++) {
+          var on = nicheName && all[q].getAttribute('data-nicho') === nicheName;
+          all[q].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+      }
+      function nicheUrl() {
+        var f = nicheFrase.charAt(0).toUpperCase() + nicheFrase.slice(1);
+        return WA + encodeURIComponent('Olá, PH! ' + f + ' e quero uma página pra vender pelo WhatsApp. Pode me passar a proposta?');
+      }
+      function applyNiche() {
+        if (nicheName) {
+          nicheCta.setAttribute('href', nicheUrl());
+          heroCta.setAttribute('href', nicheUrl());
+          nicheStatus.innerHTML = 'Nicho escolhido: <strong>' + nicheName + '</strong> — a mensagem já vai pronta citando ele. É só tocar no botão.';
+        } else {
+          nicheCta.setAttribute('href', nicheDefaultHref);
+          heroCta.setAttribute('href', heroDefaultHref);
+          nicheStatus.innerHTML = nicheDefaultStatus;
+        }
+        syncNicheButtons();
+        renderSim();
+        renderBuild();
+      }
+      var nicheBtns = document.querySelectorAll('.nicho');
+      for (var i = 0; i < nicheBtns.length; i++) {
+        nicheBtns[i].addEventListener('click', function () {
+          var name = this.getAttribute('data-nicho');
+          if (nicheName === name) { nicheName = null; nicheFrase = null; }
+          else { nicheName = name; nicheFrase = this.getAttribute('data-frase'); }
+          applyNiche();
+        });
+      }
+      renderSim();
+
+      // ---------- Quiz ----------
+      var quizAnswers = {};
+      var quizPacks = {
+        essencial: {
+          name: 'LP Essencial', price: 'R$ 497',
+          line: 'R$ 497 · R$ 250 de entrada + R$ 247 na entrega · no ar em até 3 dias úteis',
+          why: 'Você está no começo da presença digital. O passo certo agora é sair do improviso: uma página direta, focada na sua oferta principal e no seu WhatsApp. O resto a gente constrói em cima dela depois.'
+        },
+        profissional: {
+          name: 'LP Profissional', price: 'R$ 697',
+          line: 'R$ 697 · R$ 350 de entrada + R$ 347 na entrega · no ar em até 3 dias úteis',
+          why: 'Você já movimenta clientes — ou está prestes a anunciar. Sua página precisa de texto de venda profissional e estrutura pronta pro tráfego pago, com o pixel do Meta instalado.'
+        },
+        completo: {
+          name: 'Site Completo', price: 'R$ 1.197',
+          line: 'R$ 1.197 · R$ 600 de entrada + R$ 597 na entrega · no ar em 5 a 7 dias úteis',
+          why: 'Sua operação já pede presença completa: site com as páginas organizadas, landing page de campanha inclusa e estrutura pronta pra crescer — não só uma página.'
+        }
+      };
+      function updateQuiz() {
+        if (!(quizAnswers.insta && quizAnswers.anuncio && quizAnswers.site)) return;
+        var score = quizAnswers.insta.v + quizAnswers.anuncio.v + quizAnswers.site.v;
+        var key = score <= 1 ? 'essencial' : (score >= 5 ? 'completo' : 'profissional');
+        var p = quizPacks[key];
+        document.getElementById('qrName').textContent = p.name;
+        document.getElementById('qrPrice').textContent = p.line;
+        document.getElementById('qrWhy').textContent = p.why;
+        var msg = 'Olá, PH! Fiz o quiz no seu site e o pacote indicado pra mim foi: ' + p.name + ' (' + p.price + '). '
+          + 'Minhas respostas — Instagram: ' + quizAnswers.insta.label + '; Anúncios: ' + quizAnswers.anuncio.label + '; Página hoje: ' + quizAnswers.site.label + '. '
+          + 'Pode me passar a proposta?';
+        document.getElementById('qrCta').setAttribute('href', WA + encodeURIComponent(msg));
+        document.getElementById('quizResult').hidden = false;
+      }
+      var qBlocks = document.querySelectorAll('.q-block');
+      for (var a = 0; a < qBlocks.length; a++) {
+        (function (block) {
+          var key = block.getAttribute('data-q');
+          var opts = block.querySelectorAll('.q-opt');
+          for (var b = 0; b < opts.length; b++) {
+            opts[b].addEventListener('click', function () {
+              for (var c = 0; c < opts.length; c++) opts[c].setAttribute('aria-pressed', 'false');
+              this.setAttribute('aria-pressed', 'true');
+              quizAnswers[key] = { v: parseInt(this.getAttribute('data-v'), 10), label: this.getAttribute('data-label') };
+              updateQuiz();
+            });
+          }
+        })(qBlocks[a]);
+      }
+
+      // ---------- Monte a sua página (checklist) ----------
+      var msgPreview = document.getElementById('msgPreview');
+      var pickCount = document.getElementById('pickCount');
+      var sendBuild = document.getElementById('sendBuild');
+      var msgPlaceholder = msgPreview.textContent;
+      function renderBuild() {
+        var picked = document.querySelectorAll('.pick[aria-pressed="true"]');
+        if (!picked.length) {
+          msgPreview.textContent = msgPlaceholder;
+          msgPreview.classList.remove('has');
+          pickCount.textContent = 'Nenhum item marcado ainda';
+          sendBuild.classList.add('is-off');
+          sendBuild.setAttribute('href', 'https://wa.me/5567920055786');
+          return;
+        }
+        var lines = ['Olá, PH!'];
+        if (nicheFrase) lines.push('Eu ' + nicheFrase + '.');
+        lines.push('Montei minha página no seu site e quero esses itens:');
+        for (var k = 0; k < picked.length; k++) lines.push('• ' + picked[k].getAttribute('data-item'));
+        lines.push('Pode me passar a proposta?');
+        var text = lines.join('\n');
+        msgPreview.textContent = text;
+        msgPreview.classList.add('has');
+        pickCount.textContent = picked.length + (picked.length === 1 ? ' item marcado' : ' itens marcados');
+        sendBuild.classList.remove('is-off');
+        sendBuild.setAttribute('href', WA + encodeURIComponent(text));
+      }
+      var pickBtns = document.querySelectorAll('.pick');
+      for (var m = 0; m < pickBtns.length; m++) {
+        pickBtns[m].addEventListener('click', function () {
+          this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+          renderBuild();
+        });
+      }
+      sendBuild.addEventListener('click', function (e) {
+        if (sendBuild.classList.contains('is-off')) e.preventDefault();
       });
+      renderBuild();
+
+      // ---------- Calculadora de perda ----------
+      function fmtBRL(v) {
+        return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+      }
+      var cDias = document.getElementById('cDias');
+      var cTicket = document.getElementById('cTicket');
+      var cPct = document.getElementById('cPct');
+      var vDias = document.getElementById('vDias');
+      var vTicket = document.getElementById('vTicket');
+      var vPct = document.getElementById('vPct');
+      var calcLoss = document.getElementById('calcLoss');
+      var calcSub = document.getElementById('calcSub');
+      var calcCta = document.getElementById('calcCta');
+      function updateCalc() {
+        var d = parseInt(cDias.value, 10);
+        var t = parseInt(cTicket.value, 10);
+        var p = parseInt(cPct.value, 10);
+        vDias.textContent = d + ' por dia';
+        vTicket.textContent = fmtBRL(t);
+        vPct.textContent = p + '%';
+        var vendas = Math.round(d * 30 * p / 100);
+        var perda = vendas * t;
+        calcLoss.textContent = fmtBRL(perda);
+        calcSub.textContent = '≈ ' + vendas + ' vendas que escapam todo mês · ' + fmtBRL(perda * 12) + ' em um ano';
+        var msg = 'Olá, PH! Fiz as contas no seu site: com ' + d + ' contatos por dia e ticket médio de ' + fmtBRL(t)
+          + ', estimo que uns ' + fmtBRL(perda) + ' por mês escapam porque o cliente não entende minha oferta no perfil. Quero uma página pra resolver isso.';
+        calcCta.setAttribute('href', WA + encodeURIComponent(msg));
+      }
+      var calcInputs = [cDias, cTicket, cPct];
+      for (var ci = 0; ci < calcInputs.length; ci++) calcInputs[ci].addEventListener('input', updateCalc);
+      updateCalc();
+
+      // ---------- Antes / Depois ----------
+      var adBtns = document.querySelectorAll('.ad-btn');
+      var adSem = document.getElementById('adSem');
+      var adCom = document.getElementById('adCom');
+      function setAd(mode) {
+        for (var x = 0; x < adBtns.length; x++) {
+          adBtns[x].setAttribute('aria-pressed', adBtns[x].getAttribute('data-mode') === mode ? 'true' : 'false');
+        }
+        adSem.hidden = mode !== 'sem';
+        adCom.hidden = mode !== 'com';
+      }
+      for (var y = 0; y < adBtns.length; y++) {
+        adBtns[y].addEventListener('click', function () { setAd(this.getAttribute('data-mode')); });
+      }
+
+      // ---------- Reveal suave ao rolar ----------
+      if ('IntersectionObserver' in window) {
+        document.documentElement.classList.add('rv-ready');
+        var io = new IntersectionObserver(function (entries) {
+          for (var n = 0; n < entries.length; n++) {
+            if (entries[n].isIntersecting) { entries[n].target.classList.add('in'); io.unobserve(entries[n].target); }
+          }
+        }, { threshold: 0.1 });
+        var rvEls = document.querySelectorAll('.rv');
+        for (var r = 0; r < rvEls.length; r++) io.observe(rvEls[r]);
+      }
     </script>
   </body>
 </html>
